@@ -1,0 +1,66 @@
+=======================================
+NCOLLECTD-PCAP(5) - File Formats Manual
+=======================================
+
+NAME
+====
+
+**ncollectd-pcap** - Documentation of ncollectd's pcap plugin
+
+SYNOPSIS
+========
+
+.. parsed-literal::
+
+    **load-plugin** pcap
+    **plugin** pcap {
+        **instance** *name* {
+            **interface** *interface*
+            **promiscuous** *true\|false*
+            **ignore-source** *source*
+            **ignore-destination** *destination*
+            **filter** *expression*
+            **label** *key* *value*
+            **interval** *seconds*
+        }
+    }
+
+DESCRIPTION
+===========
+
+The **pcap** plugin uses libpcap to capture the traffic on the selected
+interface and collects statistics about the traffic.
+
+The **pcap** plugin supports the following options:
+
+**interface** *interface*
+    This option sets the interface that should be used. If this option is not
+    set, or set to "any", the plugin will try to get packets from all
+    interfaces. This may not work on certain platforms, such as Mac OS X.
+
+**promiscuous** *true\|false*
+    Put the interface in promiscuous mode. Defaults to false.
+
+**ignore-source** *source*
+    Ignore packets that originate from this address.
+
+**ignore-destination** *destination*
+    Ignore packets that has destination this address.
+
+**filter** *expression*
+    Only process the packets that also match the boolean *expression* (see
+    pcap-filter(7) for the expression syntax). The expression is combined with
+    the built-in filter "udp port 53".
+
+**label** *key* *value*
+    Append the label *key*\ =\ *value* to the submitting metrics. Can appear
+    multiple times in the **instance** block.
+
+**interval** *seconds*
+    Sets the interval (in seconds) in which the values will be collected from
+    this instance. By default the global **interval** setting will be used.
+
+SEE ALSO
+========
+
+ncollectd(1), ncollectd.conf(5)

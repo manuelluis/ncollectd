@@ -1,0 +1,27 @@
+===========================================
+NCOLLECTD-AVCCACHE(5) - File Formats Manual
+===========================================
+
+NAME
+====
+
+**ncollectd-avccache** - Documentation of ncollectd's avccache plugin
+
+SYNOPSIS
+========
+
+.. parsed-literal::
+
+    **load-plugin** avccache
+    **plugin** avccache
+
+DESCRIPTION
+===========
+
+The **avccache** plugin collect statistics of SELinux AVC from the file
+*/sys/fs/selinux/avc/cache_stats*.
+
+SEE ALSO
+========
+
+ncollectd(1), ncollectd.conf(5)
